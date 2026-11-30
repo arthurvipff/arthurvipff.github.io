@@ -21,38 +21,74 @@
   (function () {
       "use strict";
 
-      var DOMINIO_PROTEGIDO = "arthurvipff.github.io";
-      var DOMINIO_AUTORIZADO = "tuworldgamingblog.blogspot.com";
+      var DOMINIOS_PERMITIDOS = [
+          "fenixdigitar.blogspot.com",
+          "forumdinheiro.com",
+          "guis2.com",
+          "horoscopeonday.com",
+          "tuworldgamingblog.blogspot.com",
+          "bellezasitio.blogspot.com",
+          "blog.umconto.com",
+          "tublogdigitalnew.blogspot.com"
+      ];
+
+      var PAGINA_PROTEGIDA = "https://arthurvipff.github.io";
       var REDIRECCION = "https://tuworldgamingblog.blogspot.com/search?updated-max=2026-01-05T18:08:00-08:00&max-results=5&start=45&by-date=false&m=1";
       var TOKEN_NOMBRE = "auth";
       var TOKEN_VALOR = "tuworld";
-      var SESSION_KEY = "tuworld_access_granted";
 
-      function dominioProtegido() {
-          return window.location.hostname.toLowerCase() === DOMINIO_PROTEGIDO;
+      function normalizarURL(url) {
+          try {
+              var u = new URL(url);
+              u.hash = "";
+              u.search = "";
+
+              var pathname = u.pathname.replace(/\/+$/, "");
+
+              return (
+                  u.protocol.toLowerCase() +
+                  "//" +
+                  u.hostname.toLowerCase() +
+                  pathname
+              );
+          } catch (e) {
+              return "";
+          }
       }
 
-      function procedenciaValida() {
-          if (!document.referrer) {
+      if (
+          normalizarURL(window.location.href) !==
+          normalizarURL(PAGINA_PROTEGIDA)
+      ) {
+          return;
+      }
+
+      function referrerValido() {
+          var ref = document.referrer;
+
+          if (!ref) {
               return false;
           }
 
           try {
-              var origen = new URL(document.referrer);
-
-              if (origen.protocol !== "https:") {
+              var url = new URL(ref);
+              if (url.protocol !== "https:") {
                   return false;
               }
 
-              var host = origen.hostname.toLowerCase();
+              var host = url.hostname.toLowerCase();
 
-              return (
-                  host === DOMINIO_AUTORIZADO ||
-                  host.endsWith("." + DOMINIO_AUTORIZADO)
-              );
+              for (var i = 0; i < DOMINIOS_PERMITIDOS.length; i++) {
+                  var dominio = DOMINIOS_PERMITIDOS[i].toLowerCase();
+                  if (host === dominio || host.endsWith("." + dominio)) {
+                      return true;
+                  }
+              }
           } catch (e) {
               return false;
           }
+
+          return false;
       }
 
       function tokenValido() {
@@ -60,49 +96,27 @@
               var parametros = new URLSearchParams(window.location.search);
               var valores = parametros.getAll(TOKEN_NOMBRE);
 
-              return (
-                  valores.length === 1 &&
-                  valores[0] === TOKEN_VALOR
-              );
+              return valores.length === 1 && valores[0] === TOKEN_VALOR;
           } catch (e) {
               return false;
           }
       }
 
-      function sesionValida() {
-          try {
-              return sessionStorage.getItem(SESSION_KEY) === "true";
-          } catch (e) {
-              return false;
-          }
-      }
-
-      function guardarSesion() {
-          try {
-              sessionStorage.setItem(SESSION_KEY, "true");
-          } catch (e) {}
-      }
-
-      function redirigir() {
+      if (!referrerValido() && !tokenValido()) {
           window.location.replace(REDIRECCION);
-      }
-
-      if (!dominioProtegido()) {
-          return;
-      }
-
-      var permitido =
-          procedenciaValida() ||
-          tokenValido() ||
-          sesionValida();
-
-      if (permitido) {
-          guardarSesion();
-      } else {
-          redirigir();
       }
   })();
   //]]>
+  </script>
+  <script>
+    (function () {
+      var TIEMPO = 180000;
+      var DESTINO = "https://tuworldgamingblog.blogspot.com/search?updated-max=2026-01-05T18:08:00-08:00&max-results=5&start=45&by-date=false&m=1";
+
+      setTimeout(function () {
+        window.location.replace(DESTINO);
+      }, TIEMPO);
+    })();
   </script>
 
   <style>
@@ -777,7 +791,7 @@
 <body>
 
 <noscript>
-    <meta http-equiv="refresh" content="0;url=https://tuworldgamingblog.blogspot.com/search?updated-max=2026-01-05T18:08:00-08:00&max-results=5&start=45&by-date=false&m=1">
+    <meta http-equiv="refresh" content="3;url=https://tuworldgamingblog.blogspot.com/search?updated-max=2026-01-05T18:08:00-08:00&max-results=5&start=45&by-date=false&m=1">
 
     <style>
         #js-warning {
@@ -803,13 +817,19 @@
         }
 
         #js-warning h2 {
-            margin-bottom: 12px;
+            margin: 0 0 12px;
             font-size: 25px;
         }
 
         #js-warning p {
             color: #bdbdc9;
             line-height: 1.6;
+        }
+
+        .countdown {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #9b7cff;
         }
     </style>
 
@@ -820,9 +840,13 @@
             <h2>JavaScript está desactivado</h2>
 
             <p>
-                Por favor, activa JavaScript en la configuración
-                de tu navegador para continuar.
+                Por favor, activa JavaScript en la configuración de tu navegador
+                para poder continuar utilizando este sitio.
             </p>
+
+            <div class="countdown">
+                Serás redirigido automáticamente en 3 segundos...
+            </div>
         </div>
     </div>
 </noscript>
