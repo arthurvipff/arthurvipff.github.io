@@ -1459,6 +1459,35 @@
       email.value = '';
     });
 
+    const downloadRedirectStateKey = 'fiscalPendingDownloadUrl';
+    const whatsappChannelUrl = 'https://whatsapp.com/channel/0029Valf3wp84OmKgQZC622S';
+
+    document.addEventListener('click', event => {
+      const downloadLink = event.target.closest('a.btn-soon[href]');
+      if (!downloadLink) return;
+
+      event.preventDefault();
+      const currentState = window.history.state;
+      window.history.replaceState({
+        ...(currentState && typeof currentState === 'object' ? currentState : {}),
+        [downloadRedirectStateKey]: downloadLink.href
+      }, '', window.location.href);
+      window.location.assign(whatsappChannelUrl);
+    });
+
+    window.addEventListener('pageshow', () => {
+      const currentState = window.history.state;
+      const downloadUrl = currentState && typeof currentState === 'object'
+        ? currentState[downloadRedirectStateKey]
+        : null;
+      if (typeof downloadUrl !== 'string') return;
+
+      const cleanState = { ...currentState };
+      delete cleanState[downloadRedirectStateKey];
+      window.history.replaceState(cleanState, '', window.location.href);
+      window.location.replace(downloadUrl);
+    });
+
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
