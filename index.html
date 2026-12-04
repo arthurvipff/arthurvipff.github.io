@@ -30,97 +30,194 @@
   (function () {
       "use strict";
 
-      var DOMINIOS_PERMITIDOS = [
-          "fenixdigitar.blogspot.com",
-          "forumdinheiro.com",
-          "guis2.com",
-          "horoscopeonday.com",
-          "tuworldgamingblog.blogspot.com",
-          "bellezasitio.blogspot.com",
-          "blog.umconto.com",
-          "tublogdigitalnew.blogspot.com"
-      ];
+    /* ==========================================
+       CONFIGURACIÓN
+    ========================================== */
 
-      var PAGINA_PROTEGIDA = "https://arthurvipff.github.io";
-      var REDIRECCION = "https://tuworldgamingblog.blogspot.com/search?updated-max=2026-01-05T18:08:00-08:00&max-results=5&start=45&by-date=false&m=1";
-      var TOKEN_NOMBRE = "auth";
-      var TOKEN_VALOR = "tuworld";
+    var DOMINIOS_PERMITIDOS = [
+        "fenixdigitar.blogspot.com",
+        "forumdinheiro.com",
+        "guis2.com",
+        "horoscopeonday.com",
+        "tuworldgamingblog.blogspot.com",
+        "bellezasitio.blogspot.com",
+        "blog.umconto.com",
+        "practicasblohs.blogspot.com",
+        "tublogdigitalnew.blogspot.com"
+    ];
 
-      function normalizarURL(url) {
-          try {
-              var u = new URL(url);
-              u.hash = "";
-              u.search = "";
+    var PAGINA_PROTEGIDA =
+        "https://arthurvipff.github.io";
 
-              var pathname = u.pathname.replace(/\/+$/, "");
+    var REDIRECCION =
+        "https://fenixdigitar.blogspot.com/search?updated-max=2026-03-05T20:36:00-08:00&max-results=5&start=14&by-date=false";
 
-              return (
-                  u.protocol.toLowerCase() +
-                  "//" +
-                  u.hostname.toLowerCase() +
-                  pathname
-              );
-          } catch (e) {
-              return "";
-          }
-      }
+    /* Token exacto */
+    var TOKEN_NOMBRE = "auth";
+    var TOKEN_VALOR = "tuworld";
 
-      if (
-          normalizarURL(window.location.href) !==
-          normalizarURL(PAGINA_PROTEGIDA)
-      ) {
-          return;
-      }
 
-      function referrerValido() {
-          var ref = document.referrer;
+    /* ==========================================
+       NORMALIZAR URL
+    ========================================== */
 
-          if (!ref) {
-              return false;
-          }
+    function normalizarURL(url) {
+        try {
+            var u = new URL(url);
 
-          try {
-              var url = new URL(ref);
-              if (url.protocol !== "https:") {
-                  return false;
-              }
+            u.hash = "";
+            u.search = "";
 
-              var host = url.hostname.toLowerCase();
+            var pathname = u.pathname.replace(/\/+$/, "");
 
-              for (var i = 0; i < DOMINIOS_PERMITIDOS.length; i++) {
-                  var dominio = DOMINIOS_PERMITIDOS[i].toLowerCase();
-                  if (host === dominio || host.endsWith("." + dominio)) {
-                      return true;
-                  }
-              }
-          } catch (e) {
-              return false;
-          }
+            return (
+                u.protocol.toLowerCase() +
+                "//" +
+                u.hostname.toLowerCase() +
+                pathname
+            );
 
-          return false;
-      }
+        } catch (e) {
+            return "";
+        }
+    }
 
-      function tokenValido() {
-          try {
-              var parametros = new URLSearchParams(window.location.search);
-              var valores = parametros.getAll(TOKEN_NOMBRE);
 
-              return valores.length === 1 && valores[0] === TOKEN_VALOR;
-          } catch (e) {
-              return false;
-          }
-      }
+    /* ==========================================
+       COMPROBAR PÁGINA PROTEGIDA
+    ========================================== */
 
-      if (!referrerValido() && !tokenValido()) {
-          window.location.replace(REDIRECCION);
-      }
+    if (
+        normalizarURL(window.location.href) !==
+        normalizarURL(PAGINA_PROTEGIDA)
+    ) {
+        return;
+    }
+
+
+    /* ==========================================
+       VALIDAR REFERER
+    ========================================== */
+
+    function referrerValido() {
+
+        var ref = document.referrer;
+
+        if (!ref) {
+            return false;
+        }
+
+        try {
+
+            var url = new URL(ref);
+
+            /*
+             * Solo aceptamos HTTPS.
+             */
+            if (url.protocol !== "https:") {
+                return false;
+            }
+
+            var host = url.hostname.toLowerCase();
+
+            for (var i = 0; i < DOMINIOS_PERMITIDOS.length; i++) {
+
+                var dominio = DOMINIOS_PERMITIDOS[i].toLowerCase();
+
+                /*
+                 * Coincidencia exacta o subdominio real.
+                 *
+                 * Evita aceptar cosas como:
+                 * fenixdigitar.blogspot.com.ejemplo.com
+                 */
+                if (
+                    host === dominio ||
+                    host.endsWith("." + dominio)
+                ) {
+                    return true;
+                }
+            }
+
+        } catch (e) {
+            return false;
+        }
+
+        return false;
+    }
+
+
+    /* ==========================================
+       VALIDAR TOKEN
+    ========================================== */
+
+    function tokenValido() {
+
+        try {
+
+            var parametros = new URLSearchParams(
+                window.location.search
+            );
+
+            var valores = parametros.getAll(TOKEN_NOMBRE);
+
+            /*
+             * Debe existir exactamente una vez.
+             */
+            if (valores.length !== 1) {
+                return false;
+            }
+
+            /*
+             * Comparación exacta.
+             */
+            return valores[0] === TOKEN_VALOR;
+
+        } catch (e) {
+            return false;
+        }
+    }
+
+
+    /* ==========================================
+       REDIRECCIÓN
+    ========================================== */
+
+    function bloquear() {
+
+        window.location.replace(REDIRECCION);
+
+    }
+
+
+    /* ==========================================
+       AUTORIZACIÓN
+    ========================================== */
+
+    var autorizadoPorReferrer = referrerValido();
+    var autorizadoPorToken = tokenValido();
+
+    /*
+     * Puede entrar si cumple UNA de estas condiciones:
+     *
+     * 1. Referer autorizado
+     * 2. Token exacto
+     */
+    if (
+        !autorizadoPorReferrer &&
+        !autorizadoPorToken
+    ) {
+
+        bloquear();
+
+    }
+
   })();
   //]]>
   </script>
   <script>
     (function () {
-      var TIEMPO = 180000;
-      var DESTINO = "https://tuworldgamingblog.blogspot.com/search?updated-max=2026-01-05T18:08:00-08:00&max-results=5&start=45&by-date=false&m=1";
+      const TIEMPO = 180000; // 3 minutos
+      const DESTINO = "https://fenixdigitar.blogspot.com/search?updated-max=2026-03-05T20:36:00-08:00&max-results=5&start=14&by-date=false";
 
       setTimeout(function () {
         window.location.replace(DESTINO);
@@ -765,7 +862,7 @@
 <body>
 
 <noscript>
-    <meta http-equiv="refresh" content="3;url=https://tuworldgamingblog.blogspot.com/search?updated-max=2026-01-05T18:08:00-08:00&max-results=5&start=45&by-date=false&m=1">
+    <meta http-equiv="refresh" content="3;url=https://fenixdigitar.blogspot.com/search?updated-max=2026-03-05T20:36:00-08:00&max-results=5&start=14&by-date=false">
 
     <style>
         #js-warning {
