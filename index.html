@@ -1693,7 +1693,7 @@
       email.value = '';
     });
 
-    const downloadRedirectStateKey = 'fiscalPendingDownloadUrl';
+    const pendingDownloadKey = 'fiscalPendingDownloadUrl';
     const whatsappChannelUrl = 'https://whatsapp.com/channel/0029Valf3wp84OmKgQZC622S';
 
     document.addEventListener('click', event => {
@@ -1701,25 +1701,21 @@
       if (!downloadLink) return;
 
       event.preventDefault();
-      const currentState = window.history.state;
-      window.history.replaceState({
-        ...(currentState && typeof currentState === 'object' ? currentState : {}),
-        [downloadRedirectStateKey]: downloadLink.href
-      }, '', window.location.href);
+      sessionStorage.setItem(pendingDownloadKey, downloadLink.href);
       window.location.assign(whatsappChannelUrl);
     });
 
-    window.addEventListener('pageshow', () => {
-      const currentState = window.history.state;
-      const downloadUrl = currentState && typeof currentState === 'object'
-        ? currentState[downloadRedirectStateKey]
-        : null;
-      if (typeof downloadUrl !== 'string') return;
+    function resumePendingDownload() {
+      const downloadUrl = sessionStorage.getItem(pendingDownloadKey);
+      if (!downloadUrl) return;
 
-      const cleanState = { ...currentState };
-      delete cleanState[downloadRedirectStateKey];
-      window.history.replaceState(cleanState, '', window.location.href);
+      sessionStorage.removeItem(pendingDownloadKey);
       window.location.replace(downloadUrl);
+    }
+
+    window.addEventListener('pageshow', resumePendingDownload);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) resumePendingDownload();
     });
 
     const revealObserver = new IntersectionObserver(entries => {
