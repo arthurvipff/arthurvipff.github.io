@@ -631,6 +631,76 @@
       gap: 48px;
     }
 
+    .redeem-carousel {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    }
+
+    .redeem-track {
+      display: flex;
+      width: max-content;
+      animation: redeem-scroll 38s linear infinite;
+    }
+
+    .redeem-group {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 18px;
+      padding-right: 18px;
+    }
+
+    .redeem-carousel:hover .redeem-track,
+    .redeem-carousel:focus-within .redeem-track,
+    .editing .redeem-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes redeem-scroll {
+      to { transform: translateX(-50%); }
+    }
+
+    .redeem-card {
+      flex: 0 0 clamp(230px, 28vw, 310px);
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .redeem-card:hover {
+      background: var(--surface-2);
+      border-color: rgba(228, 255, 63, .42);
+      transform: translateY(-4px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .redeem-track { animation: none; }
+      .redeem-carousel { overflow-x: auto; }
+    }
+
+    .redeem-card h3 {
+      margin: 8px 0 0;
+      color: var(--text);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.4rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .redeem-code {
+      margin: 16px 0 0;
+      padding: 12px;
+      color: var(--accent);
+      background: #0b0d0f;
+      border: 1px dashed rgba(228, 255, 63, .42);
+      font-family: monospace;
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      overflow-wrap: anywhere;
+      text-align: center;
+    }
+
     .posts { display: grid; gap: 28px; }
     .post-card {
       display: grid;
@@ -995,6 +1065,7 @@
 
       <nav class="nav" id="mainNav" aria-label="Navegación principal">
         <a href="#inicio" data-editable>Inicio</a>
+        <a href="#codigos" data-editable>Códigos</a>
         <a href="#noticias" data-editable>Noticias</a>
         <a href="#guias" data-editable>Guías</a>
         <a href="#juegos" data-editable>Juegos</a>
@@ -1131,6 +1202,45 @@
             <div class="meta"><span data-editable>Hace 6 horas</span></div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section container" id="codigos">
+      <div class="section-heading reveal">
+        <h2 data-editable>CÓDIGOS DE LOS PROXY FFH4CKE</h2>
+        <a href="#codigos" data-editable></a>
+      </div>
+      <p class="meta reveal"></p>
+      <div class="redeem-carousel">
+        <div class="redeem-track">
+          <div class="redeem-group">
+            <article class="redeem-card reveal">
+              <span class="eyebrow" data-editable>PROXY 01</span>
+              <h3 data-editable>𝔽𝕃𝕆𝕌ℝ𝕀𝕋𝔼 𝔸ℂ𝕋𝕌𝔸𝕃𝕀ℤ𝔸𝔻𝕆 𝔼ℕ 𝕊𝕌 𝕌𝕃𝕋𝕀𝕄𝔸 𝕍𝔼ℝℂ𝕀𝕆ℕ</h3>
+              <p class="redeem-code" data-editable>FLOURITE-2090</p>
+            </article>
+            <article class="redeem-card reveal">
+              <span class="eyebrow" data-editable>PROXY 02</span>
+              <h3 data-editable>🚀 NUEVO PANEL FFH4X 👹FULL LINK DIRECTO ACTUALIZADO</h3>
+              <p class="redeem-code" data-editable>ffh4x-clk3x-libs7</p>
+            </article>
+            <article class="redeem-card reveal">
+              <span class="eyebrow" data-editable>PROXY 03</span>
+              <h3 data-editable>Título de la recompensa</h3>
+              <p class="redeem-code" data-editable>Añade aquí un código oficial</p>
+            </article>
+            <article class="redeem-card reveal">
+              <span class="eyebrow" data-editable>PROXY 04</span>
+              <h3 data-editable></h3>
+              <p class="redeem-code" data-editable></p>
+            </article>
+            <article class="redeem-card reveal">
+              <span class="eyebrow" data-editable>PROXY 05</span>
+              <h3 data-editable></h3>
+              <p class="redeem-code" data-editable></p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1451,7 +1561,7 @@
 
         <p data-editable>Noticias, guías y cultura gaming explicadas de forma clara para una comunidad que siempre quiere jugar mejor.</p>
       </div>
-      <div><h3 data-editable>Secciones</h3><div class="footer-links"><a href="#noticias" data-editable>Noticias</a><a href="#guias" data-editable>Guías y trucos</a><a href="#juegos" data-editable>Juegos</a></div></div>
+      <div><h3 data-editable>Secciones</h3><div class="footer-links"><a href="#codigos" data-editable>Códigos</a><a href="#noticias" data-editable>Noticias</a><a href="#guias" data-editable>Guías y trucos</a><a href="#juegos" data-editable>Juegos</a></div></div>
       <div><h3 data-editable>Contacto</h3><div class="footer-links"><a href="mailto:fiscalvip@gmail.com" data-editable>fiscalvip@gmail.com</a><a href="#" data-editable>Instagram</a><a href="#" data-editable>YouTube</a></div></div>
     </div>
     <div class="container copyright"><span data-editable>© 2026 Fiscal007Vip. Creador de la pagina WEB.</span></div>
@@ -1494,11 +1604,38 @@
       });
     }
 
+    function syncRedeemCarousel() {
+      const originalGroup = document.querySelector('.redeem-group');
+      const copyGroup = document.querySelector('.redeem-group-copy');
+      if (!originalGroup || !copyGroup) return;
+
+      copyGroup.innerHTML = originalGroup.innerHTML;
+      copyGroup.querySelectorAll('.reveal').forEach(element => {
+        element.classList.remove('reveal', 'visible');
+      });
+      copyGroup.querySelectorAll('[data-editable]').forEach(element => {
+        element.removeAttribute('data-editable');
+      });
+    }
+
+    function initializeRedeemCarousel() {
+      const track = document.querySelector('.redeem-track');
+      const originalGroup = track?.querySelector('.redeem-group');
+      if (!track || !originalGroup) return;
+
+      const copyGroup = originalGroup.cloneNode(true);
+      copyGroup.classList.add('redeem-group-copy');
+      copyGroup.setAttribute('aria-hidden', 'true');
+      track.appendChild(copyGroup);
+      syncRedeemCarousel();
+    }
+
     function saveContent() {
       localStorage.setItem(storageKey, JSON.stringify({
         texts: editables.map(element => element.innerHTML),
         images: editableImages.map(image => image.src)
       }));
+      syncRedeemCarousel();
     }
 
     editTrigger.addEventListener('click', () => {
@@ -1596,6 +1733,7 @@
     document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
 
     loadSavedContent();
+    initializeRedeemCarousel();
   </script> <!-- Este es el cierre del script grande -->
 
 
