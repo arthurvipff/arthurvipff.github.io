@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="fiscalvip, noticias, guías y trucos para jugadores.">
-  <title>Fiscal007Vip | Noticias y guías gaming</title>
+  <meta name="description" content="Fiscal007Vip: noticias, guías y cultura gaming en una edición especial de Navidad.">
+  <meta name="theme-color" content="#07130f">
+  <title>Fiscal007Vip | Especial de Navidad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -227,16 +228,16 @@
 
   <style>
     :root {
-      --bg: #0d0f12;
-      --surface: #15181d;
-      --surface-2: #1c2026;
-      --text: #f6f2e9;
-      --muted: #959ba5;
-      --line: rgba(255, 255, 255, .1);
-      --accent: #e4ff3f;
-      --accent-dark: #b9d318;
-      --danger: #ff5d50;
-      --radius: 3px;
+      --bg: #07130f;
+      --surface: #10221a;
+      --surface-2: #193126;
+      --text: #f6f1e4;
+      --muted: #a4b4a9;
+      --line: rgba(224, 238, 222, .13);
+      --accent: #e8c477;
+      --accent-dark: #bd9145;
+      --danger: #e85b64;
+      --radius: 16px;
       --page: 1180px;
     }
     /* Estilos de la ventana emergente (Modal) */
@@ -925,6 +926,271 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
+
+    body {
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(32, 111, 73, .22), transparent 34rem),
+        radial-gradient(ellipse at 92% 38%, rgba(153, 43, 55, .12), transparent 30rem),
+        linear-gradient(180deg, #07130f 0%, #0a1913 48%, #08120e 100%);
+    }
+
+    .topbar { background: rgba(5, 16, 11, .96); }
+    .live-dot { background: #e85b64; box-shadow: 0 0 0 4px rgba(232, 91, 100, .15); }
+    .edit-trigger:hover, .edit-trigger.active { color: #172019; }
+    .site-header { background: rgba(7, 19, 15, .88); }
+    @media (max-width: 960px) {
+      .nav { background: #10251b; }
+    }
+    .logo-mark {
+      color: #172019;
+      background: linear-gradient(145deg, #f3d996, #d2a84f);
+      border-radius: 11px;
+      box-shadow: 0 5px 24px rgba(232, 196, 119, .22);
+      transform: rotate(-5deg);
+    }
+    .logo mark { color: var(--accent); }
+    .nav a::after { background: #e85b64; }
+    .search-button, .menu-button {
+      border-color: rgba(232, 196, 119, .28);
+      border-radius: 12px;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .search-button:hover, .menu-button:hover {
+      background: rgba(232, 196, 119, .1);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .ticker { background: #10251b; }
+    .ticker-label {
+      color: #fff7e6;
+      background: linear-gradient(120deg, #a92f42, #c3444d);
+    }
+    .ticker-track span { color: #e4e6d9; }
+    .story, .redeem-card, .post-card, .side-box, .category-card {
+      border-radius: var(--radius);
+    }
+    .story { box-shadow: 0 18px 55px rgba(0, 0, 0, .2); }
+    .story::after {
+      background: linear-gradient(180deg, rgba(7, 19, 15, .04) 18%, rgba(7, 19, 15, .48) 54%, rgba(7, 19, 15, .97) 100%);
+    }
+    .eyebrow { color: #f0cd83; }
+    .eyebrow::before { background: #e85b64; }
+    .section-heading { border-color: rgba(232, 196, 119, .2); }
+    .section-heading h2::after { background: linear-gradient(90deg, #e85b64, #e8c477); }
+    .redeem-card {
+      background: linear-gradient(145deg, rgba(20, 45, 33, .98), rgba(13, 30, 22, .98));
+      border-color: rgba(232, 196, 119, .17);
+    }
+    .redeem-card:hover, .post-card:hover {
+      background: #173326;
+      border-color: rgba(232, 196, 119, .5);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .24);
+    }
+    .redeem-code {
+      color: #f1ce83;
+      background: #09170f;
+      border-color: rgba(232, 196, 119, .42);
+      border-radius: 10px;
+    }
+    .post-number {
+      color: #fff8e9;
+      background: #a93243;
+      border-radius: 0 0 10px 0;
+    }
+    .side-box {
+      background: linear-gradient(145deg, #13291e, #0e2017);
+      border-top-color: #e85b64;
+      border: 1px solid rgba(232, 196, 119, .14);
+      border-top: 3px solid #e85b64;
+    }
+    .newsletter {
+      color: #fff5e3;
+      background: linear-gradient(135deg, #8e2638, #b83c48 58%, #713047);
+      border: 1px solid rgba(240, 205, 131, .38);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 50px rgba(80, 14, 30, .24);
+    }
+    .newsletter::after { border-color: rgba(255, 244, 224, .1); }
+    .newsletter input {
+      background: rgba(16, 24, 18, .72);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 10px;
+    }
+    .newsletter button {
+      color: #241a0d;
+      background: linear-gradient(120deg, #f1d38f, #d5ab5d);
+      border: 0;
+      border-radius: 10px;
+      transition: filter .2s ease, transform .2s ease;
+    }
+    .newsletter button:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .category-card {
+      border: 1px solid rgba(232, 196, 119, .17);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .2);
+    }
+    .category-card::after {
+      background: linear-gradient(180deg, rgba(7, 19, 15, .05), rgba(7, 19, 15, .92));
+    }
+    .footer { background: #050f0b; }
+    .footer h3 { color: #f0cd83; }
+    .search-panel { background: rgba(5, 16, 11, .97); }
+    .close-search { color: #f0cd83; }
+    .edit-note {
+      color: #fff5e3;
+      background: linear-gradient(135deg, #8e2638, #b83c48);
+      border: 1px solid rgba(240, 205, 131, .38);
+      border-radius: 14px;
+    }
+    #welcome-gate {
+      background: rgba(4, 14, 9, .88) !important;
+      backdrop-filter: blur(12px);
+    }
+    #welcome-gate > div {
+      background: radial-gradient(circle at 50% 0, rgba(38, 104, 69, .3), transparent 16rem), linear-gradient(145deg, #10271b, #0a1710) !important;
+      border: 1px solid rgba(240, 205, 131, .42) !important;
+      border-radius: 24px !important;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .52), 0 0 45px rgba(31, 102, 65, .16) !important;
+    }
+    #welcome-gate > div > div:first-child {
+      color: #f0cd83 !important;
+      background: rgba(240, 205, 131, .1) !important;
+      border-color: #e8c477 !important;
+    }
+    #welcome-gate > div > span { color: #f0cd83 !important; }
+    #commentsModal {
+      background: #10221a !important;
+      border-color: rgba(232, 196, 119, .55) !important;
+      border-radius: 18px !important;
+    }
+    #commentsModal > div { border-color: rgba(232, 196, 119, .16) !important; }
+    #listaComentarios { background: #0b1912 !important; }
+    .editing [data-editable] { outline-color: rgba(240, 205, 131, .85); }
+    .snowflake {
+      z-index: 3;
+      color: rgba(245, 249, 239, .84);
+      text-shadow: 0 0 12px rgba(226, 242, 255, .7);
+    }
+    .holiday-banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 150px;
+      margin-top: 30px;
+      padding: 28px clamp(22px, 5vw, 58px);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(240, 205, 131, .2), transparent 12rem),
+        linear-gradient(115deg, #153d2a, #10271d 55%, #481e2a);
+      border: 1px solid rgba(240, 205, 131, .3);
+      border-radius: 22px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, .25);
+      isolation: isolate;
+    }
+    .holiday-banner::before, .holiday-banner::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+    }
+    .holiday-banner::before {
+      inset: 0;
+      opacity: .48;
+      background-image: radial-gradient(rgba(255, 244, 216, .65) 1px, transparent 1.5px);
+      background-size: 30px 30px;
+      mask-image: linear-gradient(90deg, transparent 15%, #000 100%);
+    }
+    .holiday-banner::after {
+      top: -86px;
+      right: 15%;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(240, 205, 131, .2);
+      border-radius: 50%;
+      box-shadow: 0 0 0 18px rgba(240, 205, 131, .035), 0 0 0 38px rgba(240, 205, 131, .025);
+    }
+    .holiday-art {
+      display: grid;
+      flex: 0 0 72px;
+      width: 72px;
+      height: 72px;
+      color: #f4d893;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(240, 205, 131, .32);
+      border-radius: 22px;
+      font-size: 1.5rem;
+      place-items: center;
+      transform: rotate(-8deg);
+    }
+    .holiday-art span { grid-area: 1 / 1; }
+    .holiday-art span:first-child { font-size: 2rem; }
+    .holiday-art span:last-child { transform: translate(22px, -20px); font-size: .9rem; }
+    .holiday-copy { flex: 1; }
+    .holiday-kicker {
+      display: block;
+      margin-bottom: 7px;
+      color: #f0cd83;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .holiday-copy h2 {
+      margin: 0 0 6px;
+      color: #fff7e9;
+      font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+      font-weight: 900;
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+    }
+    .holiday-copy p { margin: 0; color: #d3ddce; font-size: .88rem; }
+    .holiday-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex: 0 0 auto;
+      padding: 13px 17px;
+      color: #211a0d;
+      background: linear-gradient(120deg, #f1d38f, #d5ab5d);
+      border-radius: 999px;
+      font-size: .76rem;
+      font-weight: 800;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .holiday-link:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .holiday-link span { font-size: 1.2rem; line-height: .8; }
+    .post-card[style] {
+      background: linear-gradient(145deg, #13291e, #0d1d15) !important;
+      border: 1px solid rgba(232, 196, 119, .2) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, .28) !important;
+    }
+    .post-card[style] .eyebrow[style] { color: #f0cd83 !important; }
+    .post-card[style] .post-number[style] {
+      color: #fff8e9 !important;
+      background: #a93243 !important;
+      border-radius: 0 0 10px 0 !important;
+    }
+    .post-card[style] .btn-soon[style],
+    .post-card[style] .btn-video[style] {
+      color: #fff8e9 !important;
+      background: linear-gradient(120deg, #a93243, #d04c55) !important;
+      border: 1px solid rgba(240, 205, 131, .34) !important;
+      border-radius: 10px !important;
+      box-shadow: 0 7px 20px rgba(120, 25, 40, .25) !important;
+      transition: filter .2s ease, transform .2s ease;
+    }
+    .post-card[style] .btn-soon[style]:hover,
+    .post-card[style] .btn-video[style]:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    :focus-visible { outline: 2px solid #f0cd83; outline-offset: 3px; }
+
+    @media (max-width: 680px) {
+      .holiday-banner { align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-top: 18px; padding: 22px; }
+      .holiday-art { flex-basis: 54px; width: 54px; height: 54px; border-radius: 16px; }
+      .holiday-copy { flex-basis: calc(100% - 74px); }
+      .holiday-link { margin-left: 70px; }
+    }
   </style> 
 
 </head>
@@ -1019,10 +1285,9 @@
     function crearNieve() {
         const snowflake = document.createElement('div');
         snowflake.classList.add('snowflake');
-        
-        // Simbolos o formas para los copos (puedes usar puntitos • o copos de nieve ❄)
-        snowflake.innerHTML = '❄';
-        
+        snowflake.setAttribute('aria-hidden', 'true');
+        snowflake.textContent = '❄';
+
         // Posición horizontal aleatoria
         snowflake.style.left = Math.random() * window.innerWidth + 'px';
         
@@ -1043,8 +1308,9 @@
         }, 7000);
     }
 
-    // Crear un copo nuevo cada 150 milisegundos
-    setInterval(crearNieve, 150);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.setInterval(crearNieve, 450);
+    }
 </script>
 
   
@@ -1059,7 +1325,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="#inicio" aria-label="inicio">
-    <img src="imagenes/logo.png" alt="Logo" style="width: 32px; height: 32px; object-fit: contain; border-radius: 6px;">
+    <img src="img%20antiguo/logo.png" alt="Logo" style="width: 32px; height: 32px; object-fit: contain; border-radius: 6px;">
     <span data-editable>Fiscal <mark>007 VIP</mark></span>
 </a>
 
@@ -1162,17 +1428,27 @@
 
   <div class="ticker">
     <div class="container ticker-inner">
-      <span class="ticker-label">En tendencia</span>
+      <span class="ticker-label">Especial navideño</span>
       <div class="ticker-track">
-        <span data-editable>Nuevos códigos y recompensas disponibles esta semana</span>
-        <span data-editable>La actualización que cambia el mapa competitivo</span>
-        <span data-editable>Cómo mejorar tu puntería con tres ajustes sencillos</span>
-        <span data-editable>Nuevos códigos y recompensas disponibles esta semana</span>
-        <span data-editable>La actualización que cambia el mapa competitivo</span>
-        <span data-editable>Cómo mejorar tu puntería con tres ajustes sencillos</span>
+        <span data-editable>Una temporada para compartir nuevas aventuras gamer</span>
+        <span data-editable>Explora guías, novedades y recompensas especiales</span>
+        <span data-editable>Que la magia de las fiestas te acompañe en cada partida</span>
+        <span data-editable>Una temporada para compartir nuevas aventuras gamer</span>
+        <span data-editable>Explora guías, novedades y recompensas especiales</span>
+        <span data-editable>Que la magia de las fiestas te acompañe en cada partida</span>
       </div>
     </div>
   </div>
+
+  <section class="holiday-banner container reveal" aria-label="Edición especial de Navidad">
+    <div class="holiday-art" aria-hidden="true"><span>✦</span><span>❄</span></div>
+    <div class="holiday-copy">
+      <span class="holiday-kicker">Especial de temporada · 2026</span>
+      <h2>Fiestas, juegos y buena suerte</h2>
+      <p>Que empiece la aventura navideña de Fiscal 007 VIP.</p>
+    </div>
+    <a class="holiday-link" href="#codigos">Explorar recompensas <span aria-hidden="true">→</span></a>
+  </section>
 
   <main id="inicio">
     <section class="container hero">
@@ -1226,8 +1502,8 @@
             </article>
             <article class="redeem-card reveal">
               <span class="eyebrow" data-editable>PROXY 03</span>
-              <h3 data-editable></h3>
-              <p class="redeem-code" data-editable></p>
+              <h3 data-editable>PROXY DE HOY KEY AQUI</h3>
+              <p class="redeem-code" data-editable>BT-ESLN-FBVW</p>
             </article>
             <article class="redeem-card reveal">
               <span class="eyebrow" data-editable>PROXY 04</span>
@@ -1281,6 +1557,10 @@
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                     Descargar
                 </a>
+                <a href="https://youtu.be/LiDhuwkQAXg" class="btn-video" target="_blank" rel="noopener noreferrer" aria-label="Ver video en YouTube" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+                    Ver video
+                </a>
 
             </div>
 
@@ -1319,6 +1599,10 @@
                 <a href="https://www.mediafire.com/file/hc1i7r05vmj4ctx/AUTO+APUNTADO+ANTIBAN.zip/file" class="btn-soon" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                     Descargar
+                </a>
+                <a href="https://youtu.be/LiDhuwkQAXg" class="btn-video" target="_blank" rel="noopener noreferrer" aria-label="Ver video en YouTube" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+                    Ver video
                 </a>
 
             </div>
@@ -1359,6 +1643,10 @@
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                     Descargar
                 </a>
+                <a href="https://youtu.be/LiDhuwkQAXg" class="btn-video" target="_blank" rel="noopener noreferrer" aria-label="Ver video en YouTube" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+                    Ver video
+                </a>
 
             </div>
 
@@ -1378,15 +1666,15 @@
             
             <!-- Imagen Arriba con su número -->
             <div class="post-image" style="cursor: pointer; position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 15px; height: 220px; background: #000;" onclick="document.getElementById('sensModal1').classList.add('open')">
-                <img data-editable-image src="imagenes/img9.jpg" alt="Videojuego en una pantalla" style="width: 100%; height: 100%; object-fit: cover;">
+                <img data-editable-image src="imagenes/img9.png" alt="Videojuego en una pantalla" style="width: 100%; height: 100%; object-fit: cover;">
                 <span class="post-number" style="position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.7); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold;">04</span>
             </div>
             
             <!-- Contenido de Texto -->
             <div class="post-copy" style="margin-bottom: 20px;">
                 <span class="eyebrow" data-editable style="color: #ff0000; font-weight: bold; font-size: 12px; letter-spacing: 1px;">HACK DE HOY</span>
-                <h3 data-editable style="font-size: 16px; color: #fff; margin: 8px 0; line-height: 1.4;">¡NUEVO AIMBOT PECHO 100% FUNCIONAL! Archivo VIP anti-ban para subir a heroico</h3>
-                <p data-editable style="font-size: 13px; color: #aaa; margin: 0 0 12px 0;">​El mejor aimbot definitivo para jugadores que buscan ganar reacción máxima y precisión extrema en cada enfrentamiento.</p>
+                <h3 data-editable style="font-size: 16px; color: #fff; margin: 8px 0; line-height: 1.4;">DESBLOQUEO DE LA METADATA FREE FIRE GLOBAL PARA ESTA NUEVA ACTUALIZACIÓN </h3>
+                <p data-editable style="font-size: 13px; color: #aaa; margin: 0 0 12px 0;">mira el video completo para usar los proxy y paneles sin errores</p>
                 <div class="meta" style="display: flex; justify-content: space-between; font-size: 11px; color: #777;">
                     <span data-editable>Diciembre 13, 2026</span>
                     <span data-editable>55k comentarios</span>
@@ -1397,9 +1685,13 @@
             <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #222; padding-top: 15px;">
                 
                 <!-- Botón 1 -->
-                <a href="https://www.mediafire.com/file/vz8znz4jrfswwh1/ARCHIVO_%25E2%259C%2585_AUTO_APUNTADO_ACTUALIZADO_%25F0%259F%2598%25A6.zip/file" class="btn-soon" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
+                <a href="https://www.mediafire.com/file/3xu3pnhdzbhkruh/PROXY+FLOWPORT.7z/file" class="btn-soon" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                     Descargar
+                </a>
+                <a href="https://youtu.be/wM0ZRcSR0F0" class="btn-video" target="_blank" rel="noopener noreferrer" aria-label="Ver video en YouTube" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+                    Ver video
                 </a>
 
             </div>
@@ -1443,6 +1735,10 @@
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                     Descargar
                 </a>
+                <a href="https://youtu.be/h9fcYkJGiHw" class="btn-video" target="_blank" rel="noopener noreferrer" aria-label="Ver video en YouTube" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+                    Ver video
+                </a>
 
             </div>
 
@@ -1479,9 +1775,13 @@
             <div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #222; padding-top: 15px;">
                 
                 <!-- Botón 1 -->
-                <a href="https://ytj75m2.s.gy/Fiscal-aimbot-2-YT" class="btn-soon" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
+                <a href="https://x.gd/Fiscal_ofc_aqui" class="btn-soon" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                     Descargar
+                </a>
+                <a href="https://youtu.be/3kntm2R3_t8" class="btn-video" target="_blank" rel="noopener noreferrer" aria-label="Ver video en YouTube" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: #ff0000; color: #fff; text-align: center; padding: 10px; text-decoration: none; border-radius: 10px; font-weight: bold; font-size: 13px; box-shadow: 0 4px 10px rgba(255,0,0,0.3); box-sizing: border-box;">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+                    Ver video
                 </a>
 
             </div>
